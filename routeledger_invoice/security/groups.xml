@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- The Finance Analyst also gets Odoo's "Invoicing" right, the smallest one that can make invoices.
+         (4, id) adds it and keeps what the role already has. __init__.py removes it on uninstall. -->
+    <record id="routeledger.group_finance_analyst" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+</odoo>

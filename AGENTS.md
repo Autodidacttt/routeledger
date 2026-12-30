@@ -50,7 +50,7 @@ The Dispatcher types the fuel cost when completing a trip, but cannot read cost 
 5. Never print or commit passwords. `odoo.conf` contains passwords: do not show or copy it.
 6. Work only inside this repository. Use only databases whose names start with `routeledger_`. Never touch `odoo_practice`, `odoo.conf`, Odoo's own files or other modules. `routeledger_test` holds a vehicle the owner added by hand: never delete that database.
 7. Do not open or copy `mock_project_solution`. This project must be original.
-8. **No commits and no GitHub for now** (owner, 29 December 2026). Do not commit, push or ask about it until the owner brings it up. This overrides every other instruction here and in `docs/` about commits, pushes and tags.
+8. **The owner commits and pushes. Agents never do** (owner, 30 December 2026). This replaces all earlier rules about commits and pushes, here and in `docs/`. The repository is public: tell the owner if a change holds a password or private file.
 9. No force-push and no deleted history.
 10. If something small is unclear, choose the simplest safe option and write it in section 14.
 11. Use very simple English and short reports: done, tested, next. Explain which file changed and why.
@@ -82,7 +82,7 @@ Check the Odoo 20 documentation or installed source, never older examples.
 
 ## 8. Completed tasks
 
-Nothing is committed. See rule 8.
+Everything up to "Final check" is in commit `adc70c7`. The owner commits the rest. See rule 8.
 
 | Task | Work | Tested |
 |---|---|---|
@@ -92,14 +92,18 @@ Nothing is committed. See rule 8.
 | 4.1 to 4.3 | Clickable dashboard for each role, cost report | Yes, every dashboard number equals its list |
 | 5.1 to 5.3 | Polish, demo data, README, demo script, judge questions, limitations | Yes, all screens for each role at desktop and phone width |
 | Final check | New databases: `routeledger_demo` (with demo data) and `routeledger_empty` (without). The 7-step workflow in a browser | Yes |
+| Link module | `routeledger_invoice`: customer invoice from a completed trip. `routeledger` was not changed | Yes: 19 own tests, 81 old tests with it, without `account`, and after uninstall. Race test: 8 rounds of 4 clicks, always one invoice. Browser check as Dispatcher and Finance |
+| Public website | `routeledger_website`: four public pages. The other two modules were not changed | Yes: 12 tests on the default theme and on Linea with two websites. By clicking: edit, hide links, switch the home page and back. Upgrade keeps edits. Uninstall while our page is the home page |
 
 ## 9. Current state and known bugs
 
-The core app is complete. No known bugs in the module.
+The core app, `routeledger_invoice` and `routeledger_website` are complete. No known bugs.
 
 Seen on the owner's Windows computer: Odoo sometimes shows "Odoo Session Expired" when pages load very fast (2 of 88 loads on RouteLedger screens, 2 of 87 on Odoo's own screens). It is not caused by this module. Reloading the page fixes it.
 
-The owner copies `routeledger` into their workspace folder and installs it in `odoo_practice` themselves. Do not touch that database.
+The owner copies `routeledger` into their workspace folder and installs it in `odoo_practice` themselves. Do not touch that database. One exception, asked for by the owner on 30 December 2026: the home page of website 1 there was switched to `/transport`. Nothing else was changed. To go back, turn off **Is Homepage** in the page's Properties.
+
+Keep `routeledger_invoice_report` and `routeledger_invoice_removed`: the owner runs the queries of `docs/DATABASE_CHANGES.md` there. `routeledger_alone`, `routeledger_invoice_test` and `routeledger_invoice_ui` are scratch, and so are `routeledger_website_test` and `routeledger_website_linea`.
 
 `routeledger_ui`, `routeledger_fresh` and `routeledger_shared` are scratch databases. `routeledger_empty` now holds the records of the workflow test, with `@flow.example` users.
 
@@ -109,18 +113,18 @@ None in the core. Stage 6 (extras) needs the owner's approval first.
 
 ## 11. Git state
 
-A local Git folder exists on branch `main`, with no commits and no tags. All files are uncommitted on purpose. See rule 8.
+The project is on GitHub, on branch `main`. First commit: `adc70c7`, 30 December 2026. No tags. See rule 8. On 30 December 2026 the owner asked an agent to push `routeledger_invoice` and `routeledger_website` once. Rule 8 still applies to later work.
 
 ## 12. Instructions for Astra
 
 1. Read this file and `docs/`.
-2. Do not commit or push. See rule 8.
+2. Do not commit or push. The owner does it. See rule 8.
 3. Run the install and upgrade commands above.
 4. The core is finished. Do not start an extra without the owner's approval.
 
 ## 13. Next action
 
-The owner tests the whole app by hand. Fix what they report, then wait for their decision.
+The owner has installed `routeledger_invoice` and `routeledger_website` on port 8069 and tests them by hand. Fix what they report, then wait for their decision.
 
 ## 14. Small choices made while building
 
@@ -141,3 +145,14 @@ The owner tests the whole app by hand. Fix what they report, then wait for their
 - The cost report is a second list of the vehicles, not a new model.
 - The Dispatch button is hidden while the form shows a warning. The server checks again in any case.
 - Demo data sets the currency to INR (`models/company.py`), but keeps the old currency if Odoo refuses because accounting entries exist. Tested in `routeledger_shared` with accounting, estate, estate_account and gearguard. It also leaves out van GJ-01-AB-1234 and driver Asha, so the workflow can be shown live.
+- `routeledger_invoice`: a customer used on a trip cannot be deleted (`ondelete='restrict'`), so the locked plan stays complete.
+- `routeledger_invoice`: `invoice_id` is visible only to the Finance Analyst, because the other roles cannot open invoices.
+- `routeledger_invoice`: no tax is added by our code. Finance decides on the draft.
+- `routeledger_invoice`: the uninstall hook removes the Invoicing right from the role. Odoo would leave it there.
+- Icons on Odoo 20 buttons use new names such as `edit_square`. Old `fa-...` names can show a broken symbol.
+- In Git Bash, set `MSYS_NO_PATHCONV=1`, or `--test-tags /routeledger` becomes a file path and no test runs.
+- `routeledger_website`: the menu names are Transport, Services, About and Get in Touch, so they are not mixed up with an older Home and Contact us.
+- `routeledger_website`: company details use `t-out`, not `t-field`, so nobody can empty the company's phone number by editing a page.
+- `routeledger_website`: Odoo's `s_process_steps` block needs its connector drawings, or typing in the editor shows an error. Always test a page by typing in the editor.
+- Odoo 20 holds only a part of the icon font. A missing icon shows as an empty square. Look at every new icon in a browser.
+- In Git Bash, `MSYS_NO_PATHCONV=1` also breaks `curl -o /dev/null`. Write to a real file.

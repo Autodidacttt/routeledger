@@ -59,6 +59,37 @@ Last updated: Stages 1 to 5 are built. All 81 tests pass, and A1 also passed in 
 6. [x] The Dispatcher completes the trip with odometer and fuel. Both become Available.
 7. [x] The Finance Analyst adds a toll, and the reports update.
 
+## Link module: routeledger_invoice
+
+Requested by the owner on 30 December 2026. 19 tests of its own.
+
+| ID | Requirement | Built | Tested |
+|---|---|---|---|
+| L1 | `routeledger` still installs and works without `account` | [x] | [x] |
+| L2 | The Dispatcher fills in customer and price on a draft. Both are locked after dispatch | [x] | [x] |
+| L3 | Only the Finance Analyst can create an invoice, checked on the server | [x] | [x] |
+| L4 | Refused when the trip is not completed, has no customer, has no price or has an active invoice | [x] | [x] |
+| L5 | Two clicks at the same moment make one invoice (8 rounds of 4 clicks) | [x] | [x] |
+| L6 | A new invoice is possible after the old one is cancelled or deleted | [x] | [x] |
+| L7 | `invoice_id` cannot be written by hand or from outside | [x] | [x] |
+| L8 | Screens checked in a browser as Dispatcher and as Finance Analyst | [x] | [x] |
+| L9 | Uninstall removes the columns and the extra right, and keeps trips and invoices | [x] | [x] |
+
+## Public website: routeledger_website
+
+Requested by the owner on 30 December 2026. 12 tests of its own.
+
+| ID | Requirement | Built | Tested |
+|---|---|---|---|
+| W1 | Four public pages open without login, each with its own title and description | [x] | [x] |
+| W2 | Company details come from Settings, change everywhere at once, and hide when empty | [x] | [x] |
+| W3 | No private RouteLedger data on the pages, tested with the demo data installed | [x] | [x] |
+| W4 | Installing changes no existing page, menu, view or home page | [x] | [x] |
+| W5 | Text changed in the website editor survives an upgrade | [x] | [x] |
+| W6 | `/transport` can become the home page, and the old one can come back | [x] | [x] |
+| W7 | Uninstall is safe while our page is the home page | [x] | [x] |
+| W8 | Phone, tablet and desktop width checked, with the default theme and with Linea | [x] | [x] |
+
 ## Extras (only after every core box is ticked)
 
 | ID | Extra | Built | Tested |

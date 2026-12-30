@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="contact" name="Transport Contact">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure">
+                    <section class="s_title o_cc o_cc5 pt64 pb64 rl_hero" data-snippet="s_title" data-name="Headline">
+                        <div class="container">
+                            <p class="rl_kicker mb-3">Contact</p>
+                            <h1 class="display-4-fs mb-4">Let us talk about your transport</h1>
+                            <p class="lead mb-0">Tell us what you want to move and where it should go.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="o_cc o_cc2 pt80 pb80">
+                    <div class="container">
+                        <h2 class="h2-fs mb-5">How to reach us</h2>
+                        <t t-call="routeledger_website.company_details"/>
+                    </div>
+                </section>
+
+                <div class="oe_structure">
+                    <section class="s_text_block o_cc o_cc1 pt80 pb80" data-snippet="s_text_block" data-name="What to Tell Us">
+                        <div class="container">
+                            <h2 class="h3-fs mb-4">What helps us to answer quickly</h2>
+                            <div class="row gy-4">
+                                <div class="col-12 col-md-4"><h3 class="h5-fs">The goods</h3><p class="mb-0">What they are, how many, and the total weight.</p></div>
+                                <div class="col-12 col-md-4"><h3 class="h5-fs">The places</h3><p class="mb-0">Where we collect them and where they should go.</p></div>
+                                <div class="col-12 col-md-4"><h3 class="h5-fs">The day</h3><p class="mb-0">When the goods are ready, and if you need the trip again.</p></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <t t-call="routeledger_website.page_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

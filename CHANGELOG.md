@@ -2,7 +2,17 @@
 
 Newest version first. Each approved stage gets a Git tag.
 
-## 20.0.1.0.0: Stages 1 to 5, the complete core app (not committed yet)
+## routeledger_website 20.0.1.0.0: public website (not committed yet)
+
+- New separate module with four public pages: home, services, about and contact.
+- `routeledger` and `routeledger_invoice` are not changed.
+
+## routeledger_invoice 20.0.1.0.0: link to Odoo Invoicing (not committed yet)
+
+- New separate module. A completed trip can become a draft customer invoice.
+- `routeledger` itself is not changed.
+
+## 20.0.1.0.0: Stages 1 to 5, the complete core app (commit adc70c7)
 
 - Task 1.1: documents and an empty module that installs.
 - Task 1.2: the four roles.

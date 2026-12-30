@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- noupdate: an upgrade never changes these records again, so your own page settings stay.
+     forcecreate: a page you deleted does not come back.
+     footer_visible: our pages have their own footer, so Odoo's standard one is hidden on them. -->
+<odoo noupdate="1">
+
+    <record id="page_home" model="website.page" forcecreate="False">
+        <field name="view_id" ref="home"/>
+        <field name="url">/transport</field>
+        <field name="is_published" eval="True"/>
+        <field name="footer_visible" eval="False"/>
+        <field name="website_meta_title">Road Transport and Cargo Services</field>
+        <field name="website_meta_description">We move goods by road, from pickup to delivery. See our transport and cargo services, how we work, and how to contact us.</field>
+    </record>
+
+    <record id="page_services" model="website.page" forcecreate="False">
+        <field name="view_id" ref="services"/>
+        <field name="url">/transport/services</field>
+        <field name="is_published" eval="True"/>
+        <field name="footer_visible" eval="False"/>
+        <field name="website_meta_title">Our Services: Road Transport, Cargo, Full and Part Loads</field>
+        <field name="website_meta_description">Road transport, cargo shipping, full load, part load and scheduled deliveries. Find the service that fits your goods.</field>
+    </record>
+
+    <record id="page_about" model="website.page" forcecreate="False">
+        <field name="view_id" ref="about"/>
+        <field name="url">/transport/about</field>
+        <field name="is_published" eval="True"/>
+        <field name="footer_visible" eval="False"/>
+        <field name="website_meta_title">About Us: Safe and Organised Transport</field>
+        <field name="website_meta_description">Who we are, what we want to do for our customers, and how checked drivers, maintained vehicles and tracked trips keep your goods safe.</field>
+    </record>
+
+    <record id="page_contact" model="website.page" forcecreate="False">
+        <field name="view_id" ref="contact"/>
+        <field name="url">/transport/contact</field>
+        <field name="is_published" eval="True"/>
+        <field name="footer_visible" eval="False"/>
+        <field name="website_meta_title">Contact Us About Your Transport</field>
+        <field name="website_meta_description">Call or email us about your next load. Find our address, phone number and email here.</field>
+    </record>
+
+</odoo>

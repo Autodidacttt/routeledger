@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img">
+<title>Forklift moving boxes near containers</title>
+<rect x="0" y="0" width="640" height="440" fill="#dfeaf3"/>
+<rect x="0" y="350" width="640" height="90" fill="#8ea3b5"/>
+<rect x="0" y="350" width="640" height="8" fill="#74899b"/>
+<rect x="300" y="230" width="300" height="120" fill="#2f6fad" rx="4"/><path d="M320 242V338" stroke="#24588b" stroke-width="5"/><path d="M342 242V338" stroke="#24588b" stroke-width="5"/><path d="M364 242V338" stroke="#24588b" stroke-width="5"/><path d="M386 242V338" stroke="#24588b" stroke-width="5"/><path d="M408 242V338" stroke="#24588b" stroke-width="5"/><path d="M430 242V338" stroke="#24588b" stroke-width="5"/><path d="M452 242V338" stroke="#24588b" stroke-width="5"/><path d="M474 242V338" stroke="#24588b" stroke-width="5"/><path d="M496 242V338" stroke="#24588b" stroke-width="5"/><path d="M518 242V338" stroke="#24588b" stroke-width="5"/><path d="M540 242V338" stroke="#24588b" stroke-width="5"/><path d="M562 242V338" stroke="#24588b" stroke-width="5"/><path d="M584 242V338" stroke="#24588b" stroke-width="5"/>
+<rect x="330" y="110" width="240" height="120" fill="#f2a33a" rx="4"/><path d="M350 122V218" stroke="#cf8424" stroke-width="5"/><path d="M372 122V218" stroke="#cf8424" stroke-width="5"/><path d="M394 122V218" stroke="#cf8424" stroke-width="5"/><path d="M416 122V218" stroke="#cf8424" stroke-width="5"/><path d="M438 122V218" stroke="#cf8424" stroke-width="5"/><path d="M460 122V218" stroke="#cf8424" stroke-width="5"/><path d="M482 122V218" stroke="#cf8424" stroke-width="5"/><path d="M504 122V218" stroke="#cf8424" stroke-width="5"/><path d="M526 122V218" stroke="#cf8424" stroke-width="5"/><path d="M548 122V218" stroke="#cf8424" stroke-width="5"/>
+<rect x="40" y="90" width="190" height="110" fill="#5c8f7b" rx="4"/><path d="M60 102V188" stroke="#477363" stroke-width="5"/><path d="M82 102V188" stroke="#477363" stroke-width="5"/><path d="M104 102V188" stroke="#477363" stroke-width="5"/><path d="M126 102V188" stroke="#477363" stroke-width="5"/><path d="M148 102V188" stroke="#477363" stroke-width="5"/><path d="M170 102V188" stroke="#477363" stroke-width="5"/><path d="M192 102V188" stroke="#477363" stroke-width="5"/><path d="M214 102V188" stroke="#477363" stroke-width="5"/>
+<rect x="20" y="200" width="230" height="150" fill="#17324d" rx="4"/><path d="M40 212V338" stroke="#0f2438" stroke-width="5"/><path d="M62 212V338" stroke="#0f2438" stroke-width="5"/><path d="M84 212V338" stroke="#0f2438" stroke-width="5"/><path d="M106 212V338" stroke="#0f2438" stroke-width="5"/><path d="M128 212V338" stroke="#0f2438" stroke-width="5"/><path d="M150 212V338" stroke="#0f2438" stroke-width="5"/><path d="M172 212V338" stroke="#0f2438" stroke-width="5"/><path d="M194 212V338" stroke="#0f2438" stroke-width="5"/><path d="M216 212V338" stroke="#0f2438" stroke-width="5"/><path d="M238 212V338" stroke="#0f2438" stroke-width="5"/>
+<rect x="100" y="394" width="130" height="10" fill="#7a5a34" rx="2"/>
+<rect x="104" y="334" width="60" height="60" fill="#d9b382" rx="3"/><rect x="128.0" y="334" width="12.0" height="60" fill="#c0935a"/>
+<rect x="168" y="334" width="60" height="60" fill="#d9b382" rx="3"/><rect x="192.0" y="334" width="12.0" height="60" fill="#c0935a"/>
+<rect x="136" y="274" width="60" height="60" fill="#d9b382" rx="3"/><rect x="160.0" y="274" width="12.0" height="60" fill="#c0935a"/>
+<rect x="236" y="250" width="12" height="150" fill="#3b4b5a" rx="3"/>
+<rect x="90" y="402" width="158" height="8" fill="#3b4b5a" rx="3"/>
+<path d="M262 396v-72h70l22-20h66q14 0 14 14v78z" fill="#f2a33a"/>
+<path d="M276 324V226h92l22 82" fill="none" stroke="#17324d" stroke-width="10" stroke-linejoin="round"/>
+<rect x="330" y="296" width="48" height="14" fill="#17324d" rx="6"/>
+<circle cx="330" cy="254" r="15" fill="#e9c3a0"/>
+<path d="M313 250a17 17 0 0 1 34 0z" fill="#2f6fad"/>
+<path d="M312 300q0-30 18-30t20 30z" fill="#e8eef3"/>
+<circle cx="292" cy="398" r="24" fill="#14283c"/><circle cx="292" cy="398" r="13.200000000000001" fill="#c9d6e2"/><circle cx="292" cy="398" r="4.800000000000001" fill="#14283c"/>
+<circle cx="402" cy="398" r="24" fill="#14283c"/><circle cx="402" cy="398" r="13.200000000000001" fill="#c9d6e2"/><circle cx="402" cy="398" r="4.800000000000001" fill="#14283c"/>
+</svg>

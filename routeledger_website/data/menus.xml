@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Four new links, after the links that are already there. Odoo adds them to every website. -->
+<odoo noupdate="1">
+
+    <record id="menu_home" model="website.menu" forcecreate="False">
+        <field name="name">Transport</field>
+        <field name="page_id" ref="page_home"/>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">100</field>
+    </record>
+    <record id="menu_services" model="website.menu" forcecreate="False">
+        <field name="name">Services</field>
+        <field name="page_id" ref="page_services"/>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">101</field>
+    </record>
+    <record id="menu_about" model="website.menu" forcecreate="False">
+        <field name="name">About</field>
+        <field name="page_id" ref="page_about"/>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">102</field>
+    </record>
+    <record id="menu_contact" model="website.menu" forcecreate="False">
+        <field name="name">Get in Touch</field>
+        <field name="page_id" ref="page_contact"/>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">103</field>
+    </record>
+
+</odoo>

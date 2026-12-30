@@ -11,6 +11,8 @@ A transport operations app for Odoo 20. It replaces spreadsheets and paper with 
 - **Automatic status:** vehicles and drivers change status with the trip. Nobody types a status.
 - **Maintenance:** a vehicle in the workshop cannot be dispatched.
 - **Costs and report:** fuel, tolls, repairs and other costs, with total cost and km per litre for each vehicle.
+- **Invoices (optional):** the second module, `routeledger_invoice`, turns a completed trip into a draft customer invoice in Odoo's Invoicing app.
+- **Public website (optional):** the third module, `routeledger_website`, adds four public pages that present the company. Visitors need no login.
 - **Team:** the Fleet Manager adds people and gives them roles, without getting Odoo's administrator rights.
 
 ## Who can do what
@@ -23,13 +25,15 @@ A transport operations app for Odoo 20. It replaces spreadsheets and paper with 
 | Maintenance | Manage | – | – | View |
 | Fuel and expenses | View | – | – | Manage |
 | Cost report | View | – | – | View |
+| Trip customer and price (optional module) | View | Fill in on drafts | – | View |
+| Trip invoices (optional module) | – | – | – | Create and open |
 | Team | Manage | – | – | – |
 
 ## Requirements
 
 - Odoo 20.0
 - A PostgreSQL version supported by Odoo 20
-- No extra Python libraries. The module uses only Odoo's `base`, `web` and `mail`.
+- No extra Python libraries. `routeledger` uses only Odoo's `base`, `web` and `mail`. `routeledger_invoice` also needs Odoo's Invoicing app (`account`). `routeledger_website` needs only Odoo's Website app (`website`).
 
 ## Install
 
@@ -37,6 +41,32 @@ A transport operations app for Odoo 20. It replaces spreadsheets and paper with 
 2. Add the repository folder to `addons_path` in your Odoo configuration file. Use the folder that **contains** `routeledger`, not `routeledger` itself.
 3. Restart Odoo.
 4. Turn on developer mode, open **Apps**, click **Update Apps List**, search for RouteLedger and click **Activate**.
+
+### Add invoicing (optional)
+
+`routeledger` works without this.
+
+1. In **Apps**, click **Update Apps List** and remove the **Apps** filter from the search box, because this is a link module and not an app.
+2. Search for RouteLedger Invoicing and click **Activate**. Odoo also installs Invoicing if it is missing.
+3. In the Invoicing settings, choose your country's accounting package if none is set. An invoice needs a sales journal.
+4. Create the customers as contacts, as the administrator.
+
+The Dispatcher fills in the customer and price on a draft trip. After the trip is completed, the Finance Analyst clicks **Create Invoice**.
+
+### Add the public website (optional)
+
+It works with or without `routeledger`. It adds four pages and four menu links. It does not change your home page or your other pages.
+
+1. In **Apps**, click **Update Apps List**, remove the **Apps** filter, search for RouteLedger Website and click **Activate**.
+2. Enter the company name, address, phone, email and logo: **Settings → General Settings → Companies → Update Info**. An empty detail is not shown.
+3. Open `/transport`. To make it the home page, open `/@/transport`, then **Site → Properties**, turn on **Is Homepage** and click **Save**.
+
+| Page | Address |
+|---|---|
+| Home | `/transport` |
+| Services | `/transport/services` |
+| About | `/transport/about` |
+| Contact | `/transport/contact` |
 
 ### First steps in a new database without demo data
 
@@ -67,12 +97,17 @@ The password for all four is `routeledger-demo`. Never install demo data in a re
 python odoo-bin -c <odoo.conf> --addons-path=<odoo addons>,<this repository> -d routeledger_test -i routeledger --test-enable --test-tags /routeledger --stop-after-init --http-port 8070
 ```
 
+For the invoicing module, use `-i routeledger_invoice` and `--test-tags /routeledger,/routeledger_invoice`.
+
+For the website module, use `-i routeledger_website` and `--test-tags /routeledger_website`.
+
 Use `-u routeledger` to upgrade and test again. A good run ends with `0 failed, 0 error(s)`.
 
 ## Documents
 
 - [Architecture](docs/ARCHITECTURE.md): the design
 - [Requirements](docs/REQUIREMENTS.md): the checklist
+- [Database changes](docs/DATABASE_CHANGES.md): what the invoicing module changes in PostgreSQL, with queries
 - [Demo script](docs/DEMO_SCRIPT.md): a 4 minute walk through the app
 - [Judge questions](docs/JUDGE_QUESTIONS.md): likely questions with answers
 - [Known limitations](docs/LIMITATIONS.md)

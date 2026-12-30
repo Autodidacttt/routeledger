@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="about" name="About Transport">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure">
+
+                    <section class="s_text_image o_cc o_cc5 pt64 pb64 rl_hero" data-snippet="s_text_image" data-name="Headline">
+                        <div class="container">
+                            <div class="row align-items-center gy-5">
+                                <div class="col-lg-7">
+                                    <p class="rl_kicker mb-3">About us</p>
+                                    <h1 class="display-4-fs mb-4">A transport company that keeps things in order</h1>
+                                    <p class="lead mb-0">We carry goods by road. Behind every trip there is a plan, a suitable vehicle and a driver who is allowed to drive it.</p>
+                                </div>
+                                <div class="col-lg-5">
+                                    <img src="/routeledger_website/static/src/img/route.svg" class="img img-fluid rl_drawing" width="640" height="440" alt="Drawing of a map with a route between two places"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="s_text_block o_cc o_cc1 pt80 pb80" data-snippet="s_text_block" data-name="Company and Mission">
+                        <div class="container">
+                            <div class="row gy-5">
+                                <div class="col-lg-6">
+                                    <h2 class="h3-fs">Who we are</h2>
+                                    <p class="mb-0">We are a road transport and cargo company. We work for businesses that need their goods moved, once or many times. We offer full loads, part loads and scheduled deliveries.</p>
+                                </div>
+                                <div class="col-lg-6">
+                                    <h2 class="h3-fs">Our mission</h2>
+                                    <p class="mb-0">To move goods safely and simply. Our customers should know who carries their goods, in what kind of vehicle, and what is happening with the trip.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="s_features o_cc o_cc2 pt80 pb80" data-snippet="s_features" data-name="Safety">
+                        <div class="container">
+                            <h2 class="h2-fs mb-2">How we work safely</h2>
+                            <p class="lead mb-5">Three checks, on every trip.</p>
+                            <div class="row g-4">
+                                <div class="col-12 col-lg-4">
+                                    <div class="card h-100 o_cc o_cc1 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="verified_user" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Checked drivers</h3>
+                                        <p class="mb-0">We check the driver's licence before a trip starts. If it has expired, the driver does not go.</p>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-lg-4">
+                                    <div class="card h-100 o_cc o_cc1 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="build" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Maintained vehicles</h3>
+                                        <p class="mb-0">Repairs are recorded. A vehicle in the workshop cannot be sent on a trip.</p>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-lg-4">
+                                    <div class="card h-100 o_cc o_cc1 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="map" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Tracked trips</h3>
+                                        <p class="mb-0">Each trip has a clear status, from planned to completed. We never load more than the vehicle can carry.</p>
+                                    </div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <section class="o_cc o_cc1 pt80 pb80">
+                    <div class="container">
+                        <h2 class="h2-fs mb-5">Company details</h2>
+                        <t t-call="routeledger_website.company_details"/>
+                    </div>
+                </section>
+                <div class="oe_structure"/>
+                <t t-call="routeledger_website.page_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

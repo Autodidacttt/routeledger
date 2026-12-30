@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="services" name="Transport Services">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure">
+
+                    <section class="s_text_image o_cc o_cc5 pt64 pb64 rl_hero" data-snippet="s_text_image" data-name="Headline">
+                        <div class="container">
+                            <div class="row align-items-center gy-5">
+                                <div class="col-lg-7">
+                                    <p class="rl_kicker mb-3">Our services</p>
+                                    <h1 class="display-4-fs mb-4">Transport that fits your goods</h1>
+                                    <p class="lead mb-0">From a few boxes to a full truck. Choose the service you need, or ask us and we will help you choose.</p>
+                                </div>
+                                <div class="col-lg-5">
+                                    <img src="/routeledger_website/static/src/img/cargo.svg" class="img img-fluid rl_drawing" width="640" height="440" alt="Drawing of a forklift moving boxes in front of cargo containers"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="s_features o_cc o_cc1 pt80 pb80" data-snippet="s_features" data-name="Services">
+                        <div class="container">
+                            <div class="row g-4">
+                                <div class="col-12 col-lg-6">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4 p-xl-5">
+                                        <i class="oi rl_icon mb-3" data-icon="local_shipping" aria-hidden="true"/>
+                                        <h2 class="h3-fs">Road transport</h2>
+                                        <p>We collect your goods and carry them by road to the place you choose.</p>
+                                        <ul class="mb-0">
+                                            <li>Pickups, vans, trucks and trailers</li>
+                                            <li>A vehicle that suits the weight of your goods</li>
+                                            <li>One trip, planned from pickup to delivery</li>
+                                        </ul>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4 p-xl-5">
+                                        <i class="oi rl_icon mb-3" data-icon="package_2" aria-hidden="true"/>
+                                        <h2 class="h3-fs">Cargo shipping</h2>
+                                        <p>We ship business cargo, from packed boxes to heavy goods.</p>
+                                        <ul class="mb-0">
+                                            <li>Boxes, pallets, machines and materials</li>
+                                            <li>The load is checked against the limit of the vehicle</li>
+                                            <li>Tell us about fragile goods, so we can plan for them</li>
+                                        </ul>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4 p-xl-5">
+                                        <i class="oi rl_icon mb-3" data-icon="stacks" aria-hidden="true"/>
+                                        <h2 class="h3-fs">Full load and part load</h2>
+                                        <p>Use a whole vehicle, or only a part of it.</p>
+                                        <ul class="mb-0">
+                                            <li><strong>Full load:</strong> the whole vehicle is for your goods</li>
+                                            <li><strong>Part load:</strong> your goods share the space with others</li>
+                                            <li>Not sure? Send us the size and weight</li>
+                                        </ul>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4 p-xl-5">
+                                        <i class="oi rl_icon mb-3" data-icon="calendar_today" aria-hidden="true"/>
+                                        <h2 class="h3-fs">Scheduled deliveries</h2>
+                                        <p>For goods that move again and again, such as stock for your shop.</p>
+                                        <ul class="mb-0">
+                                            <li>Trips planned on the days you choose</li>
+                                            <li>The same route, repeated when you need it</li>
+                                            <li>Vehicle and driver are planned before the day</li>
+                                        </ul>
+                                    </div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="s_call_to_action o_cc o_cc2 pt64 pb64" data-snippet="s_call_to_action" data-name="Call to Action">
+                        <div class="container">
+                            <div class="row align-items-center gy-4">
+                                <div class="col-lg-8">
+                                    <h2 class="h3-fs mb-2">Do you have goods to move?</h2>
+                                    <p class="lead mb-0">Tell us what, from where and to where. We will help you plan it.</p>
+                                </div>
+                                <div class="col-lg-4 text-lg-end"><a href="/transport/contact" class="btn btn-lg btn-primary">Contact us</a></div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+                <t t-call="routeledger_website.page_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>

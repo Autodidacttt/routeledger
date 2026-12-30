@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- The only two places that show company details. Every page calls them.
+         Values come from the website's company. An empty value is not shown. -->
+
+    <template id="company_details" name="Transport Company Details">
+        <t t-set="has_address" t-value="res_company.street or res_company.street2 or res_company.city or res_company.zip"/>
+        <t t-set="has_logo" t-value="res_company.logo_web and not res_company.uses_default_logo"/>
+        <div class="row g-4 justify-content-center rl_company_details">
+            <div class="col-12 col-md-6 col-xl">
+                <div class="card h-100 o_cc o_cc1 rl_card">
+                    <div class="card-body p-4">
+                        <img t-if="has_logo" class="rl_logo mb-3"
+                             t-attf-src="/logo.png?company={{res_company.id}}&amp;v={{res_company.write_date.timestamp()}}"
+                             t-attf-alt="Logo of {{res_company.name}}"/>
+                        <i t-else="" class="oi rl_icon mb-3" data-icon="local_shipping" aria-hidden="true"/>
+                        <h3 class="h5-fs">Company</h3>
+                        <p class="mb-0 text-break rl_company_name" t-out="res_company.name"/>
+                    </div>
+                </div>
+            </div>
+            <div t-if="has_address" class="col-12 col-md-6 col-xl">
+                <div class="card h-100 o_cc o_cc1 rl_card">
+                    <div class="card-body p-4">
+                        <i class="oi rl_icon mb-3" data-icon="location_on" aria-hidden="true"/>
+                        <h3 class="h5-fs">Address</h3>
+                        <div class="text-break rl_company_address" t-out="res_company.partner_id"
+                             t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                    </div>
+                </div>
+            </div>
+            <div t-if="res_company.phone" class="col-12 col-md-6 col-xl">
+                <div class="card h-100 o_cc o_cc1 rl_card">
+                    <div class="card-body p-4">
+                        <i class="oi rl_icon mb-3" data-icon="phone" aria-hidden="true"/>
+                        <h3 class="h5-fs">Phone</h3>
+                        <t t-call="routeledger_website.phone_link"/>
+                    </div>
+                </div>
+            </div>
+            <div t-if="res_company.email" class="col-12 col-md-6 col-xl">
+                <div class="card h-100 o_cc o_cc1 rl_card">
+                    <div class="card-body p-4">
+                        <i class="oi rl_icon mb-3" data-icon="mail" aria-hidden="true"/>
+                        <h3 class="h5-fs">Email</h3>
+                        <t t-call="routeledger_website.email_link"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Only people who can edit the website see this reminder. -->
+        <p t-if="not (has_address and res_company.phone and res_company.email)" groups="website.group_website_designer"
+           class="alert alert-info mt-4 mb-0 o_not_editable rl_reminder">
+            Only you can see this note. The address, phone or email is empty, so visitors do not see it.
+            Fill it in under Settings, Companies.
+        </p>
+    </template>
+
+    <template id="phone_link" name="Transport Phone Link">
+        <a class="text-break rl_company_phone" t-out="res_company.phone"
+           t-attf-href="tel:{{res_company.phone.replace(' ', '').replace('-', '').replace('(', '').replace(')', '')}}"/>
+    </template>
+
+    <template id="email_link" name="Transport Email Link">
+        <a class="text-break rl_company_email" t-out="res_company.email" t-attf-href="mailto:{{res_company.email}}"/>
+    </template>
+
+    <template id="page_footer" name="Transport Footer">
+        <section class="o_cc o_cc5 pt48 pb32 rl_footer" aria-label="Company and links">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-12 col-lg-5">
+                        <p class="h5-fs mb-2 text-break" t-out="res_company.name"/>
+                        <p class="mb-0">Road transport and cargo services.</p>
+                    </div>
+                    <nav class="col-12 col-sm-5 col-lg-3" aria-label="Transport pages">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><a href="/transport">Home</a></li>
+                            <li class="mb-2"><a href="/transport/services">Services</a></li>
+                            <li class="mb-2"><a href="/transport/about">About</a></li>
+                            <li><a href="/transport/contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div t-if="res_company.phone or res_company.email" class="col-12 col-sm-7 col-lg-4">
+                        <p t-if="res_company.phone" class="mb-2"><t t-call="routeledger_website.phone_link"/></p>
+                        <p t-if="res_company.email" class="mb-0"><t t-call="routeledger_website.email_link"/></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

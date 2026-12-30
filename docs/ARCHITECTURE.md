@@ -20,6 +20,8 @@ RouteLedger puts vehicles, drivers, trips, repairs and costs in one Odoo 20 app,
 | D6 | The Fleet Manager gets a safe **Team** screen | Odoo's own user-management right lets a person make themselves full administrator. I tested this on Odoo 20 |
 | D7 | The dashboard is a small OWL 3 screen; everything else uses standard Odoo views | Standard views already work on phones and support search and export |
 | D8 | Dependencies: `base`, `web` and `mail` only | `mail` gives the activity history (chatter). No outside libraries |
+| D9 | Invoicing is a second module, `routeledger_invoice` | `routeledger` must install and work without Odoo's Invoicing. See section 13 |
+| D10 | The public website is a third module, `routeledger_website`, that depends only on `website` | It cannot read vehicles, drivers, trips or costs. See section 14 |
 
 ## 3. Repository and module structure
 
@@ -29,6 +31,8 @@ repository/
 ├── AGENTS.md                 handoff file for Astra
 ├── CHANGELOG.md              versions, tags, rollback steps
 ├── docs/                     this file, REQUIREMENTS.md, sketches
+├── routeledger_website/      public website pages (section 14)
+├── routeledger_invoice/      link module: trip to customer invoice (section 13)
 └── routeledger/              the Odoo module
     ├── __init__.py
     ├── __manifest__.py
@@ -288,3 +292,46 @@ In this order, each with your approval: search and filters, charts, CSV export, 
 Official docs: security (`ir.access`), client actions, ORM changelog, server framework 101.
 Source 20.0: `models.Constraint`, `models.UniqueIndex`, `lock_for_update`, `res.groups.privilege`, OWL 3 imports, and access tests with `new_test_user`.
 Tested on Odoo 20: a user with the Access Rights group can give themselves the Settings group and reset the administrator's password.
+
+## 13. Link module: routeledger_invoice
+
+It connects our trips with Odoo's built-in Invoicing. It depends on `routeledger` and `account`. Neither of them knows about it, so it can be removed.
+
+| Part | How |
+|---|---|
+| Fields | `_inherit = 'routeledger.trip'` adds `customer_id`, `trip_price` and `invoice_id` to the same table |
+| Locks | `write()` refuses customer and price after dispatch, then calls `super()`. `invoice_id` joins the protected fields of `routeledger` |
+| Form | View inheritance adds the group and the two buttons. The original form is not copied |
+| Rights | The Finance Analyst role also gets `account.group_account_invoice`. An uninstall hook takes it back |
+
+**Create Invoice, step by step**
+
+1. Check that the user is a Finance Analyst.
+2. Lock the trip row. If two people click at the same moment, only one continues.
+3. Check: completed, has a customer, price above 0, no active invoice.
+4. Create the draft invoice with the user's own Invoicing rights.
+5. Save `invoice_id` on the trip. Only this step uses `sudo()`, because Finance can only read trips.
+6. Open the invoice.
+
+`_invoice_problem()` holds the checks of step 3 in one place. The button uses it to hide, and the server uses it to refuse.
+
+| Data | Fleet Manager | Dispatcher | Safety Officer | Finance Analyst |
+|---|---|---|---|---|
+| Customer and price of a trip | R | RU, drafts only | none | R |
+| Invoice of a trip | none | none | none | create and open |
+
+Database details: [DATABASE_CHANGES.md](DATABASE_CHANGES.md).
+
+## 14. Public website: routeledger_website
+
+| Part | How |
+|---|---|
+| Pages | Four `website.page` records, each with its own template. They belong to no single website, so every website in the database gets them |
+| Text | Normal blocks inside `oe_structure`, so the website editor can change them. The editor saves a copy, and an upgrade changes only the original |
+| Company details | Two shared templates, `company_details` and `page_footer`, read `res_company`, the company of the website. They cannot be changed in the editor, only in Settings |
+| Footer | Odoo's standard footer holds example text and an example phone number. It is hidden on our four pages only, and they show their own |
+| Menu links | Added after the existing links. Page and menu records are `noupdate`, so an upgrade does not change them |
+| Pictures | Three SVG drawings made for this project |
+| Uninstall | A hook sets the home page back to the default if it is one of our pages |
+
+The module has no models, no access rules and no controllers. It never reads RouteLedger data.

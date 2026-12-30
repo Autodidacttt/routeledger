@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="home" name="Transport Home">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <!-- Everything inside oe_structure can be changed in the website editor. -->
+                <div class="oe_structure">
+
+                    <section class="s_text_image o_cc o_cc5 pt80 pb80 rl_hero" data-snippet="s_text_image" data-name="Headline">
+                        <div class="container">
+                            <div class="row align-items-center gy-5">
+                                <div class="col-lg-6">
+                                    <p class="rl_kicker mb-3">Road transport and cargo</p>
+                                    <h1 class="display-4-fs mb-4">Your goods, moved safely from pickup to delivery</h1>
+                                    <p class="lead mb-4">We carry cargo by road for businesses of every size. You tell us what to move and where. We plan the trip, choose the right vehicle and keep it on track.</p>
+                                    <p class="d-flex flex-wrap gap-3 mb-0">
+                                        <a href="/transport/services" class="btn btn-lg btn-primary">Our services</a>
+                                        <a href="/transport/contact" class="btn btn-lg btn-secondary">Contact us</a>
+                                    </p>
+                                </div>
+                                <div class="col-lg-6">
+                                    <img src="/routeledger_website/static/src/img/truck.svg" class="img img-fluid rl_drawing" width="640" height="440" alt="Drawing of a cargo truck on a road between hills"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="s_features o_cc o_cc1 pt80 pb80" data-snippet="s_features" data-name="Services">
+                        <div class="container">
+                            <h2 class="h2-fs mb-2">What we do</h2>
+                            <p class="lead mb-5">One company for your loads, big or small.</p>
+                            <div class="row g-4">
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="local_shipping" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Road transport</h3>
+                                        <p class="mb-0">Goods collected at your place and carried by road to where they are needed.</p>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="package_2" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Cargo shipping</h3>
+                                        <p class="mb-0">Boxes, pallets and heavy goods, loaded with care and matched to the right vehicle.</p>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="stacks" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Full and part load</h3>
+                                        <p class="mb-0">Book a whole vehicle, or pay only for the space that your goods need.</p>
+                                    </div></div>
+                                </div>
+                                <div class="col-12 col-md-6 col-xl-3">
+                                    <div class="card h-100 rl_card"><div class="card-body p-4">
+                                        <i class="oi rl_icon mb-3" data-icon="calendar_today" aria-hidden="true"/>
+                                        <h3 class="h5-fs">Scheduled deliveries</h3>
+                                        <p class="mb-0">Regular trips on the days you choose, planned ahead of time.</p>
+                                    </div></div>
+                                </div>
+                            </div>
+                            <p class="mt-5 mb-0"><a href="/transport/services">Read more about our services <i class="oi" data-icon="east" aria-hidden="true"/></a></p>
+                        </div>
+                    </section>
+
+                    <section class="s_process_steps s_process_steps_connector_line o_cc o_cc2 pt80 pb80" data-snippet="s_process_steps" data-name="How It Works" data-vcss="002" data-vxml="002">
+                        <!-- The website editor needs these line drawings. Do not remove them. -->
+                        <svg class="s_process_step_svg_defs position-absolute" aria-hidden="true">
+                            <defs>
+                                <marker class="s_process_steps_arrow_head" markerWidth="15" markerHeight="10" refX="6" refY="6" orient="auto">
+                                    <path d="M 2,2 L10,6 L2,10 L6,6 L2,2" vector-effect="non-scaling-size"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                        <div class="container">
+                            <h2 class="h2-fs text-center mb-4">How it works</h2>
+                            <div class="row g-0">
+                                <div class="col-lg-4 s_process_step position-relative pt24 pb24">
+                                    <svg class="s_process_step_connector position-absolute z-index-1" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                                        <path d="M 0 10 L 100 10" vector-effect="non-scaling-stroke"/>
+                                    </svg>
+                                    <div class="s_process_step_number rl_step d-flex align-items-center justify-content-center mx-auto rounded-circle" data-name="Step Number"><span>1</span></div>
+                                    <div class="s_process_step_content mt-3 px-3 text-center">
+                                        <h3 class="h4-fs">Tell us about your load</h3>
+                                        <p class="mb-0">Call or email us. Say what you want to move, how heavy it is, and where it goes.</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_process_step position-relative pt24 pb24">
+                                    <svg class="s_process_step_connector position-absolute z-index-1" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                                        <path d="M 0 10 L 100 10" vector-effect="non-scaling-stroke"/>
+                                    </svg>
+                                    <div class="s_process_step_number rl_step d-flex align-items-center justify-content-center mx-auto rounded-circle" data-name="Step Number"><span>2</span></div>
+                                    <div class="s_process_step_content mt-3 px-3 text-center">
+                                        <h3 class="h4-fs">We plan the trip</h3>
+                                        <p class="mb-0">We choose a vehicle that can carry the weight, and a driver with a valid licence.</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 s_process_step position-relative pt24 pb24">
+                                    <svg class="s_process_step_connector position-absolute z-index-1" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                                        <path d="M 0 10 L 100 10" vector-effect="non-scaling-stroke"/>
+                                    </svg>
+                                    <div class="s_process_step_number rl_step d-flex align-items-center justify-content-center mx-auto rounded-circle" data-name="Step Number"><span>3</span></div>
+                                    <div class="s_process_step_content mt-3 px-3 text-center">
+                                        <h3 class="h4-fs">Your goods arrive</h3>
+                                        <p class="mb-0">We follow the trip from the start until your goods reach their destination.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="s_image_text o_cc o_cc1 pt80 pb80" data-snippet="s_image_text" data-name="Why Choose Us">
+                        <div class="container">
+                            <div class="row align-items-center gy-5">
+                                <div class="col-lg-6">
+                                    <img src="/routeledger_website/static/src/img/route.svg" class="img img-fluid rl_drawing" width="640" height="440" alt="Drawing of a map with a route between two places"/>
+                                </div>
+                                <div class="col-lg-5 offset-lg-1">
+                                    <h2 class="h2-fs mb-4">Why choose us</h2>
+                                    <div class="d-flex gap-3 mb-4">
+                                        <i class="oi rl_icon flex-shrink-0" data-icon="verified_user" aria-hidden="true"/>
+                                        <div><h3 class="h5-fs">Checked drivers</h3><p class="mb-0">A driver whose licence has expired is not sent out.</p></div>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-4">
+                                        <i class="oi rl_icon flex-shrink-0" data-icon="build" aria-hidden="true"/>
+                                        <div><h3 class="h5-fs">Maintained vehicles</h3><p class="mb-0">A vehicle that is being repaired does not carry your goods.</p></div>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <i class="oi rl_icon flex-shrink-0" data-icon="map" aria-hidden="true"/>
+                                        <div><h3 class="h5-fs">Tracked trips</h3><p class="mb-0">Every trip is recorded from start to finish, so we know its status.</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <section class="o_cc o_cc2 pt80 pb80" id="contact">
+                    <div class="container">
+                        <h2 class="h2-fs mb-2">Talk to us about your next load</h2>
+                        <p class="lead mb-5">We are happy to answer your questions.</p>
+                        <t t-call="routeledger_website.company_details"/>
+                    </div>
+                </section>
+                <div class="oe_structure"/>
+                <t t-call="routeledger_website.page_footer"/>
+            </div>
+        </t>
+    </template>
+</odoo>
