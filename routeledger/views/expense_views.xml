@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="expense_view_list" model="ir.ui.view">
+        <field name="name">routeledger.expense.list</field>
+        <field name="model">routeledger.expense</field>
+        <field name="arch" type="xml">
+            <list string="Fuel and Expenses" duplicate="0">
+                <field name="date"/>
+                <field name="category" widget="badge"
+                       decoration-info="category == 'fuel'" decoration-warning="category == 'repair'"/>
+                <field name="vehicle_id" class="fw-bold"/>
+                <field name="trip_id"/>
+                <field name="litres" invisible="category != 'fuel'" sum="Total Litres"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="expense_view_kanban" model="ir.ui.view">
+        <field name="name">routeledger.expense.kanban</field>
+        <field name="model">routeledger.expense</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="category" class="fw-bold"/>
+                            <field name="amount" widget="monetary" class="fw-bold"/>
+                        </div>
+                        <field name="vehicle_id"/>
+                        <div class="d-flex justify-content-between text-muted">
+                            <field name="date"/>
+                            <field name="trip_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="expense_view_form" model="ir.ui.view">
+        <field name="name">routeledger.expense.form</field>
+        <field name="model">routeledger.expense</field>
+        <field name="arch" type="xml">
+            <form string="Fuel or Expense" duplicate="0">
+                <sheet>
+                    <field name="from_completion" invisible="1"/>
+                    <div class="alert alert-info" role="alert" invisible="not from_completion">
+                        This fuel entry was made by completing a trip. You can correct its cost and date only.
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="category != 'repair'">
+                        Use Repair only for small roadside repairs. The Fleet Manager records workshop repairs in Maintenance,
+                        so do not enter the same cost twice.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category" readonly="from_completion"/>
+                            <field name="vehicle_id" readonly="from_completion" options="{'no_create': True}"/>
+                            <field name="trip_id" readonly="from_completion" options="{'no_create': True}"
+                                   domain="[('vehicle_id', '=', vehicle_id), ('state', '!=', 'draft')]"
+                                   placeholder="Optional"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="litres" invisible="category != 'fuel'" required="category == 'fuel'"
+                                   readonly="from_completion"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="expense_action" model="ir.actions.act_window">
+        <field name="name">Fuel and Expenses</field>
+        <field name="res_model">routeledger.expense</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No costs yet</p>
+            <p>Completing a trip adds its fuel here. The Finance Analyst adds tolls, small repairs and other costs.</p>
+        </field>
+    </record>
+
+</odoo>

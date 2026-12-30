@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Odoo hides a menu when the user can open nothing inside it. -->
+    <!-- Sequence 1 makes RouteLedger the first page after login. -->
+    <menuitem id="menu_root" name="RouteLedger" sequence="1" web_icon="routeledger,static/description/icon.png"/>
+
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="dashboard_action" sequence="10"
+              groups="routeledger.group_fleet_manager,routeledger.group_dispatcher,routeledger.group_safety_officer,routeledger.group_finance_analyst"/>
+
+    <menuitem id="menu_trips" name="Trips" parent="menu_root" action="trip_action" sequence="20"
+              groups="routeledger.group_fleet_manager,routeledger.group_dispatcher,routeledger.group_finance_analyst"/>
+
+    <menuitem id="menu_fleet" name="Fleet" parent="menu_root" sequence="30"/>
+    <menuitem id="menu_vehicles" name="Vehicles" parent="menu_fleet" action="vehicle_action" sequence="10"
+              groups="routeledger.group_fleet_manager,routeledger.group_dispatcher,routeledger.group_finance_analyst"/>
+
+    <menuitem id="menu_maintenance" name="Maintenance" parent="menu_fleet" action="maintenance_action" sequence="20"
+              groups="routeledger.group_fleet_manager,routeledger.group_finance_analyst"/>
+
+    <menuitem id="menu_drivers" name="Drivers" parent="menu_root" action="driver_action" sequence="40"
+              groups="routeledger.group_fleet_manager,routeledger.group_dispatcher,routeledger.group_safety_officer"/>
+
+    <menuitem id="menu_costs" name="Costs" parent="menu_root" action="expense_action" sequence="50"
+              groups="routeledger.group_fleet_manager,routeledger.group_finance_analyst"/>
+
+    <menuitem id="menu_reports" name="Reports" parent="menu_root" action="cost_report_action" sequence="60"
+              groups="routeledger.group_fleet_manager,routeledger.group_finance_analyst"/>
+
+    <menuitem id="menu_team" name="Team" parent="menu_root" action="team_action" sequence="90"
+              groups="routeledger.group_fleet_manager"/>
+
+</odoo>

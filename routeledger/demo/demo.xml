@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Example records for trying the app. The passwords are for demo databases only. -->
+<odoo noupdate="1">
+
+    <!-- Indian rupees, unless the company already has accounting entries -->
+    <function model="res.company" name="_routeledger_demo_currency" eval="[ref('base.main_company')]"/>
+
+    <!-- One user for each role -->
+    <record id="demo_user_manager" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Farah (Fleet Manager)</field>
+        <field name="login">manager@routeledger.example</field>
+        <field name="email">manager@routeledger.example</field>
+        <field name="password">routeledger-demo</field>
+        <field name="group_ids" eval="[Command.set([ref('group_fleet_manager')])]"/>
+    </record>
+    <record id="demo_user_dispatcher" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Dev (Dispatcher)</field>
+        <field name="login">dispatcher@routeledger.example</field>
+        <field name="email">dispatcher@routeledger.example</field>
+        <field name="password">routeledger-demo</field>
+        <field name="group_ids" eval="[Command.set([ref('group_dispatcher')])]"/>
+    </record>
+    <record id="demo_user_safety" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Sana (Safety Officer)</field>
+        <field name="login">safety@routeledger.example</field>
+        <field name="email">safety@routeledger.example</field>
+        <field name="password">routeledger-demo</field>
+        <field name="group_ids" eval="[Command.set([ref('group_safety_officer')])]"/>
+    </record>
+    <record id="demo_user_finance" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Arjun (Finance Analyst)</field>
+        <field name="login">finance@routeledger.example</field>
+        <field name="email">finance@routeledger.example</field>
+        <field name="password">routeledger-demo</field>
+        <field name="group_ids" eval="[Command.set([ref('group_finance_analyst')])]"/>
+    </record>
+
+    <!-- Vehicles -->
+    <record id="demo_vehicle_1" model="routeledger.vehicle">
+        <field name="registration_number">GJ-01-KL-2045</field>
+        <field name="model_name">Tata Ace Gold</field>
+        <field name="vehicle_type">van</field>
+        <field name="capacity_kg">750</field>
+        <field name="odometer">41200</field>
+        <field name="purchase_cost">620000</field>
+    </record>
+    <record id="demo_vehicle_2" model="routeledger.vehicle">
+        <field name="registration_number">GJ-05-MN-7781</field>
+        <field name="model_name">Mahindra Bolero Pickup</field>
+        <field name="vehicle_type">pickup</field>
+        <field name="capacity_kg">1500</field>
+        <field name="odometer">28650</field>
+        <field name="purchase_cost">980000</field>
+    </record>
+    <record id="demo_vehicle_3" model="routeledger.vehicle">
+        <field name="registration_number">GJ-03-PQ-3390</field>
+        <field name="model_name">Eicher Pro 3015</field>
+        <field name="vehicle_type">truck</field>
+        <field name="capacity_kg">9000</field>
+        <field name="odometer">96400</field>
+        <field name="purchase_cost">2400000</field>
+    </record>
+    <record id="demo_vehicle_4" model="routeledger.vehicle">
+        <field name="registration_number">GJ-06-RS-5512</field>
+        <field name="model_name">Ashok Leyland Trailer</field>
+        <field name="vehicle_type">trailer</field>
+        <field name="capacity_kg">25000</field>
+        <field name="odometer">152300</field>
+        <field name="purchase_cost">3800000</field>
+    </record>
+    <record id="demo_vehicle_5" model="routeledger.vehicle">
+        <field name="registration_number">GJ-18-TU-1180</field>
+        <field name="model_name">Tata 207 Pickup</field>
+        <field name="vehicle_type">pickup</field>
+        <field name="capacity_kg">1200</field>
+        <field name="odometer">287900</field>
+        <field name="purchase_cost">450000</field>
+    </record>
+    <record id="demo_vehicle_6" model="routeledger.vehicle">
+        <field name="registration_number">MH-04-VW-6623</field>
+        <field name="model_name">Maruti Super Carry</field>
+        <field name="vehicle_type">van</field>
+        <field name="capacity_kg">740</field>
+        <field name="odometer">15980</field>
+        <field name="purchase_cost">540000</field>
+    </record>
+    <function model="routeledger.vehicle" name="action_retire" eval="[[ref('demo_vehicle_5')]]"/>
+
+    <!-- Drivers. The dates are counted from the day the demo is installed. -->
+    <record id="demo_driver_1" model="routeledger.driver">
+        <field name="name">Ravi Kumar</field>
+        <field name="phone">+91 98765 43201</field>
+        <field name="license_number">GJ01 20180012345</field>
+        <field name="license_category">light</field>
+        <field name="license_expiry" eval="(DateTime.today() + relativedelta(days=420)).strftime('%Y-%m-%d')"/>
+        <field name="duty_status">available</field>
+    </record>
+    <record id="demo_driver_2" model="routeledger.driver">
+        <field name="name">Meera Joshi</field>
+        <field name="phone">+91 98765 43202</field>
+        <field name="license_number">GJ05 20190023456</field>
+        <field name="license_category">light</field>
+        <field name="license_expiry" eval="(DateTime.today() + relativedelta(days=250)).strftime('%Y-%m-%d')"/>
+        <field name="duty_status">available</field>
+    </record>
+    <record id="demo_driver_3" model="routeledger.driver">
+        <field name="name">Imran Shaikh</field>
+        <field name="phone">+91 98765 43203</field>
+        <field name="license_number">GJ03 20150034567</field>
+        <field name="license_category">heavy</field>
+        <field name="license_expiry" eval="(DateTime.today() + relativedelta(days=610)).strftime('%Y-%m-%d')"/>
+        <field name="duty_status">available</field>
+    </record>
+    <record id="demo_driver_4" model="routeledger.driver">
+        <field name="name">Kavita Patel</field>
+        <field name="phone">+91 98765 43204</field>
+        <field name="license_number">GJ06 20170045678</field>
+        <field name="license_category">heavy</field>
+        <field name="license_expiry" eval="(DateTime.today() + relativedelta(days=300)).strftime('%Y-%m-%d')"/>
+        <field name="duty_status">off_duty</field>
+    </record>
+    <record id="demo_driver_5" model="routeledger.driver">
+        <field name="name">Suresh Yadav</field>
+        <field name="phone">+91 98765 43205</field>
+        <field name="license_number">GJ18 20160056789</field>
+        <field name="license_category">light</field>
+        <field name="license_expiry" eval="(DateTime.today() + relativedelta(days=180)).strftime('%Y-%m-%d')"/>
+        <field name="duty_status">suspended</field>
+    </record>
+    <record id="demo_driver_6" model="routeledger.driver">
+        <field name="name">Vikram Rao</field>
+        <field name="phone">+91 98765 43206</field>
+        <field name="license_number">MH04 20140067890</field>
+        <field name="license_category">light</field>
+        <field name="license_expiry" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="duty_status">available</field>
+    </record>
+
+    <!-- Maintenance: one closed, one still open -->
+    <record id="demo_maintenance_1" model="routeledger.maintenance">
+        <field name="vehicle_id" ref="demo_vehicle_1"/>
+        <field name="problem">Oil change and service</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-12)).strftime('%Y-%m-%d')"/>
+        <field name="cost">2200</field>
+    </record>
+    <function model="routeledger.maintenance" name="action_close" eval="[[ref('demo_maintenance_1')]]"/>
+    <record id="demo_maintenance_2" model="routeledger.maintenance">
+        <field name="vehicle_id" ref="demo_vehicle_4"/>
+        <field name="problem">Air brake leak</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-1)).strftime('%Y-%m-%d')"/>
+        <field name="cost">12500</field>
+    </record>
+
+    <!-- Trips. They use the real buttons, so every rule is checked. -->
+    <record id="demo_trip_1" model="routeledger.trip">
+        <field name="source">Ahmedabad</field>
+        <field name="destination">Surat</field>
+        <field name="vehicle_id" ref="demo_vehicle_1"/>
+        <field name="driver_id" ref="demo_driver_1"/>
+        <field name="cargo_weight">620</field>
+        <field name="planned_distance">265</field>
+    </record>
+    <record id="demo_trip_2" model="routeledger.trip">
+        <field name="source">Rajkot</field>
+        <field name="destination">Vadodara</field>
+        <field name="vehicle_id" ref="demo_vehicle_3"/>
+        <field name="driver_id" ref="demo_driver_3"/>
+        <field name="cargo_weight">7200</field>
+        <field name="planned_distance">290</field>
+    </record>
+    <record id="demo_trip_3" model="routeledger.trip">
+        <field name="source">Vadodara</field>
+        <field name="destination">Bharuch</field>
+        <field name="vehicle_id" ref="demo_vehicle_2"/>
+        <field name="driver_id" ref="demo_driver_2"/>
+        <field name="cargo_weight">1100</field>
+        <field name="planned_distance">75</field>
+    </record>
+    <record id="demo_trip_4" model="routeledger.trip">
+        <field name="source">Surat</field>
+        <field name="destination">Mumbai</field>
+        <field name="vehicle_id" ref="demo_vehicle_6"/>
+        <field name="driver_id" ref="demo_driver_1"/>
+        <field name="cargo_weight">500</field>
+        <field name="planned_distance">280</field>
+    </record>
+    <record id="demo_trip_5" model="routeledger.trip">
+        <field name="source">Ahmedabad</field>
+        <field name="destination">Anand</field>
+        <field name="vehicle_id" ref="demo_vehicle_1"/>
+        <field name="driver_id" ref="demo_driver_6"/>
+        <field name="cargo_weight">400</field>
+        <field name="planned_distance">75</field>
+    </record>
+    <record id="demo_trip_6" model="routeledger.trip">
+        <field name="source">Mumbai</field>
+        <field name="destination">Pune</field>
+        <field name="vehicle_id" ref="demo_vehicle_6"/>
+        <field name="driver_id" ref="demo_driver_2"/>
+        <field name="cargo_weight">300</field>
+        <field name="planned_distance">150</field>
+    </record>
+    <function model="routeledger.trip" name="action_dispatch" eval="[[ref('demo_trip_1')]]"/>
+    <function model="routeledger.trip" name="action_dispatch" eval="[[ref('demo_trip_2')]]"/>
+    <function model="routeledger.trip" name="_complete" eval="[[ref('demo_trip_1')], 41465, 20, 1840]"/>
+    <function model="routeledger.trip" name="_complete" eval="[[ref('demo_trip_2')], 96695, 74, 6808]"/>
+    <function model="routeledger.trip" name="action_dispatch" eval="[[ref('demo_trip_3')]]"/>
+    <function model="routeledger.trip" name="action_cancel" eval="[[ref('demo_trip_6')]]"/>
+
+    <!-- Other costs -->
+    <record id="demo_expense_1" model="routeledger.expense">
+        <field name="vehicle_id" ref="demo_vehicle_1"/>
+        <field name="category">toll</field>
+        <field name="amount">340</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="trip_id" ref="demo_trip_1"/>
+    </record>
+    <record id="demo_expense_2" model="routeledger.expense">
+        <field name="vehicle_id" ref="demo_vehicle_3"/>
+        <field name="category">toll</field>
+        <field name="amount">720</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="trip_id" ref="demo_trip_2"/>
+    </record>
+    <record id="demo_expense_3" model="routeledger.expense">
+        <field name="vehicle_id" ref="demo_vehicle_2"/>
+        <field name="category">misc</field>
+        <field name="amount">250</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_expense_4" model="routeledger.expense">
+        <field name="vehicle_id" ref="demo_vehicle_1"/>
+        <field name="category">repair</field>
+        <field name="amount">450</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-5)).strftime('%Y-%m-%d')"/>
+    </record>
+
+</odoo>

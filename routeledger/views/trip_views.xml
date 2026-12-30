@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="trip_complete_view_form" model="ir.ui.view">
+        <field name="name">routeledger.trip.complete.form</field>
+        <field name="model">routeledger.trip.complete</field>
+        <field name="arch" type="xml">
+            <form string="Complete Trip">
+                <group>
+                    <field name="trip_id" options="{'no_open': True}"/>
+                    <field name="vehicle_id" options="{'no_open': True}"/>
+                    <field name="start_odometer"/>
+                    <field name="final_odometer"/>
+                    <field name="fuel_litres"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="fuel_cost"/>
+                </group>
+                <footer>
+                    <button name="action_complete" type="object" string="Complete Trip" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="trip_complete_action" model="ir.actions.act_window">
+        <field name="name">Complete Trip</field>
+        <field name="res_model">routeledger.trip.complete</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_trip_id': active_id}</field>
+    </record>
+
+    <record id="trip_view_list" model="ir.ui.view">
+        <field name="name">routeledger.trip.list</field>
+        <field name="model">routeledger.trip</field>
+        <field name="arch" type="xml">
+            <list string="Trips">
+                <field name="name" class="fw-bold"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'dispatched'"
+                       decoration-success="state == 'completed'"
+                       decoration-warning="state == 'draft'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="source"/>
+                <field name="destination"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="cargo_weight" string="Cargo (kg)" width="110px"/>
+                <field name="planned_distance" string="Planned (km)" width="110px"/>
+                <field name="distance_km" string="Driven (km)" width="110px" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="trip_view_kanban" model="ir.ui.view">
+        <field name="name">routeledger.trip.kanban</field>
+        <field name="model">routeledger.trip</field>
+        <field name="arch" type="xml">
+            <!-- Cards cannot be dragged: only the buttons may change the status. -->
+            <kanban default_group_by="state" records_draggable="false" group_create="false"
+                    group_edit="false" group_delete="false" quick_create="false">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'dispatched'"
+                                   decoration-success="state == 'completed'"
+                                   decoration-warning="state == 'draft'"
+                                   decoration-muted="state == 'cancelled'"/>
+                        </div>
+                        <div class="fs-5"><field name="source"/> → <field name="destination"/></div>
+                        <div class="text-muted"><field name="vehicle_id"/> · <field name="driver_id"/></div>
+                        <div class="text-muted"><field name="cargo_weight"/> kg · <field name="planned_distance"/> km</div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="trip_view_form" model="ir.ui.view">
+        <field name="name">routeledger.trip.form</field>
+        <field name="model">routeledger.trip</field>
+        <field name="arch" type="xml">
+            <form string="Trip">
+                <header>
+                    <button name="action_dispatch" string="Dispatch" type="object" class="btn-primary"
+                            groups="routeledger.group_dispatcher"
+                            invisible="not id or state != 'draft' or dispatch_warning"/>
+                    <button name="%(trip_complete_action)d" string="Complete Trip" type="action" class="btn-primary"
+                            groups="routeledger.group_dispatcher" invisible="state != 'dispatched'"/>
+                    <button name="action_cancel" string="Cancel Trip" type="object"
+                            groups="routeledger.group_dispatcher"
+                            invisible="not id or state not in ('draft', 'dispatched')"
+                            confirm="Cancel this trip? A cancelled trip cannot be opened again."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,dispatched,completed"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not dispatch_warning">
+                        <strong>Not ready to dispatch</strong>
+                        <field name="dispatch_warning" nolabel="1"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Route">
+                            <field name="source" placeholder="e.g. Ahmedabad" readonly="state != 'draft'"/>
+                            <field name="destination" placeholder="e.g. Surat" readonly="state != 'draft'"/>
+                            <field name="planned_distance" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Vehicle, Driver and Cargo">
+                            <field name="vehicle_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   domain="[('status', '!=', 'retired')]"/>
+                            <field name="driver_id" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="cargo_weight" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Journey" invisible="not dispatched_at">
+                            <field name="dispatched_at"/>
+                            <field name="completed_at" invisible="state != 'completed'"/>
+                            <field name="start_odometer"/>
+                        </group>
+                        <group string="Result" invisible="state != 'completed'">
+                            <field name="final_odometer"/>
+                            <field name="distance_km"/>
+                            <field name="fuel_litres"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="trip_action" model="ir.actions.act_window">
+        <field name="name">Trips</field>
+        <field name="res_model">routeledger.trip</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No trips yet</p>
+            <p>The Dispatcher plans a trip as a draft, then dispatches it when the vehicle and driver are free.</p>
+        </field>
+    </record>
+
+</odoo>

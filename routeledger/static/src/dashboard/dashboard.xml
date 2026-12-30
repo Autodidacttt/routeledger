@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="routeledger.Dashboard">
+        <div class="o_action rl_dashboard">
+            <Layout display="this.display">
+                <div class="container-xl p-3 p-md-4">
+
+                    <section t-foreach="this.state.data.sections" t-as="section" t-key="section.title" class="mb-4">
+                        <h2 class="h5 mb-3" t-out="section.title"/>
+                        <div class="rl_cards">
+                            <button t-foreach="section.cards" t-as="card" t-key="card.label" type="button"
+                                    class="rl_card bg-view" t-on-click="() => this.openRecords(card.action)">
+                                <span class="rl_label">
+                                    <span t-attf-class="rl_dot rl_{{card.color}}"/>
+                                    <t t-out="card.label"/>
+                                </span>
+                                <span class="rl_value" t-out="card.value"/>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section t-if="this.state.data.utilisation" class="mb-4">
+                        <h2 class="h5 mb-3">Fleet Utilisation</h2>
+                        <button type="button" class="rl_card rl_wide bg-view"
+                                t-on-click="() => this.openRecords(this.state.data.utilisation.action)">
+                            <span class="rl_value"><t t-out="this.state.data.utilisation.percent"/>%</span>
+                            <span class="progress w-100" role="progressbar" aria-label="Fleet utilisation"
+                                  aria-valuemin="0" aria-valuemax="100"
+                                  t-att-aria-valuenow="this.state.data.utilisation.percent">
+                                <span class="progress-bar bg-info"
+                                      t-attf-style="width: {{this.state.data.utilisation.percent}}%"/>
+                            </span>
+                            <span class="rl_label">
+                                <t t-out="this.state.data.utilisation.on_trip"/> on trip, out of
+                                <t t-out="this.state.data.utilisation.fleet"/> vehicles not retired
+                            </span>
+                        </button>
+                    </section>
+
+                    <section t-if="this.state.data.costs" class="mb-4">
+                        <h2 class="h5 mb-3">Running Cost</h2>
+                        <button type="button" class="rl_card rl_wide bg-view mb-3" t-on-click="() => this.openReport()">
+                            <span class="rl_label">All vehicles: fuel, maintenance and other costs</span>
+                            <span class="rl_value" t-out="this.money(this.state.data.costs.total)"/>
+                            <span class="rl_link">Open the cost report</span>
+                        </button>
+                        <div t-if="this.state.data.costs.vehicles.length" class="rl_panel bg-view">
+                            <table class="table table-hover mb-0">
+                                <caption class="caption-top px-3 pb-0">Vehicles that cost the most</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Vehicle</th>
+                                        <th scope="col" class="text-end">Running cost</th>
+                                        <th scope="col" class="text-end">Km per litre</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.data.costs.vehicles" t-as="vehicle" t-key="vehicle.id">
+                                        <td>
+                                            <button type="button" class="btn btn-link p-0"
+                                                    t-on-click="() => this.openVehicle(vehicle.id)" t-out="vehicle.name"/>
+                                        </td>
+                                        <td class="text-end" t-out="this.money(vehicle.total_cost)"/>
+                                        <td class="text-end">
+                                            <t t-if="vehicle.km_per_litre === false">–</t>
+                                            <t t-else="" t-out="this.decimal(vehicle.km_per_litre)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p t-else="" class="text-muted">
+                            No costs yet. They appear after a trip is completed or an expense is added.
+                        </p>
+                    </section>
+
+                </div>
+            </Layout>
+        </div>
+    </t>
+
+</templates>

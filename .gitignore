@@ -1,0 +1,27 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local configuration: never commit these
+*.conf
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and database backups
+*.log
+*.dump
+*.sql
+*.zip
+
+# Editor and system files
+.vscode/
+.idea/
+.claude/
+odools.toml
+Thumbs.db
+desktop.ini
+.DS_Store
