@@ -77,14 +77,14 @@ Requested by the owner on 30 December 2026. 19 tests of its own.
 
 ## Public website: routeledger_website
 
-Requested by the owner on 30 December 2026. 12 tests of its own.
+Requested by the owner on 30 December 2026. 14 tests of its own.
 
 | ID | Requirement | Built | Tested |
 |---|---|---|---|
 | W1 | Four public pages open without login, each with its own title and description | [x] | [x] |
 | W2 | Company details come from Settings, change everywhere at once, and hide when empty | [x] | [x] |
 | W3 | No private RouteLedger data on the pages, tested with the demo data installed | [x] | [x] |
-| W4 | Installing changes no existing page, menu, view or home page | [x] | [x] |
+| W4 | Installing makes `/transport` the home page of the first website, unless another one was already chosen in the settings. It changes no existing page or menu (changed by the owner on 1 January 2027) | [x] | [x] |
 | W5 | Text changed in the website editor survives an upgrade | [x] | [x] |
 | W6 | `/transport` can become the home page, and the old one can come back | [x] | [x] |
 | W7 | Uninstall is safe while our page is the home page | [x] | [x] |

@@ -4,7 +4,7 @@ from lxml import html
 
 from odoo.tests import HttpCase, tagged
 
-from odoo.addons.routeledger_website import uninstall_hook
+from odoo.addons.routeledger_website import post_init_hook, uninstall_hook
 
 PAGES = {
     '/transport': 'page_home',
@@ -126,6 +126,22 @@ class TestTransportWebsite(HttpCase):
             self.assertNotIn(user.login, re.findall(r'[\w.@+-]+', text))
 
     # Home page
+
+    def test_install_makes_our_page_the_home_page(self):
+        other = self.env['website'].create({'name': 'Other'})
+        post_init_hook(self.env)
+        self.assertEqual(self.website.homepage_url, '/transport')
+        self.assertEqual(self._open('/').findtext('.//title'), self._open('/transport').findtext('.//title'))
+        self.assertFalse(other.homepage_url)  # only the first website changes
+        uninstall_hook(self.env)
+        self.assertFalse(self.website.homepage_url)
+
+    def test_install_keeps_a_home_page_somebody_chose(self):
+        self.website.homepage_url = '/contactus'
+        post_init_hook(self.env)
+        self.assertEqual(self.website.homepage_url, '/contactus')
+        uninstall_hook(self.env)
+        self.assertEqual(self.website.homepage_url, '/contactus')
 
     def test_switch_the_home_page_and_back(self):
         def headline(url):

@@ -55,11 +55,11 @@ The Dispatcher fills in the customer and price on a draft trip. After the trip i
 
 ### Add the public website (optional)
 
-It works with or without `routeledger`. It adds four pages and four menu links. It does not change your home page or your other pages.
+It works with or without `routeledger`. It adds four pages and four menu links. Installing it also makes `/transport` the home page of the first website, so visitors who open `/` see it. If you already chose another home page in the settings, that one stays. Your other pages and menu links are not changed.
 
 1. In **Apps**, click **Update Apps List**, remove the **Apps** filter, search for RouteLedger Website and click **Activate**.
 2. Enter the company name, address, phone, email and logo: **Settings → General Settings → Companies → Update Info**. An empty detail is not shown.
-3. Open `/transport`. To make it the home page, open `/@/transport`, then **Site → Properties**, turn on **Is Homepage** and click **Save**.
+3. Open `/` as a visitor to see the site. To get Odoo's own home page back, open `/@/transport`, then **Site → Properties**, turn off **Is Homepage** and click **Save**. Turn it on again to go back to `/transport`.
 
 | Page | Address |
 |---|---|

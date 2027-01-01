@@ -93,6 +93,7 @@ Everything up to "Final check" is in commit `adc70c7`. The owner commits the res
 | 5.1 to 5.3 | Polish, demo data, README, demo script, judge questions, limitations | Yes, all screens for each role at desktop and phone width |
 | Final check | New databases: `routeledger_demo` (with demo data) and `routeledger_empty` (without). The 7-step workflow in a browser | Yes |
 | Link module | `routeledger_invoice`: customer invoice from a completed trip. `routeledger` was not changed | Yes: 19 own tests, 81 old tests with it, without `account`, and after uninstall. Race test: 8 rounds of 4 clicks, always one invoice. Browser check as Dispatcher and Finance |
+| Home page on install | `routeledger_website`: `post_init_hook` makes `/transport` the home page, as the owner asked on 1 January 2027 | Yes: 14 tests in two new databases. Real install, upgrade and uninstall, opening `/` as a visitor each time |
 | Public website | `routeledger_website`: four public pages. The other two modules were not changed | Yes: 12 tests on the default theme and on Linea with two websites. By clicking: edit, hide links, switch the home page and back. Upgrade keeps edits. Uninstall while our page is the home page |
 
 ## 9. Current state and known bugs
@@ -103,7 +104,7 @@ Seen on the owner's Windows computer: Odoo sometimes shows "Odoo Session Expired
 
 The owner copies `routeledger` into their workspace folder and installs it in `odoo_practice` themselves. Do not touch that database. One exception, asked for by the owner on 30 December 2026: the home page of website 1 there was switched to `/transport`. Nothing else was changed. To go back, turn off **Is Homepage** in the page's Properties.
 
-Keep `routeledger_invoice_report` and `routeledger_invoice_removed`: the owner runs the queries of `docs/DATABASE_CHANGES.md` there. `routeledger_alone`, `routeledger_invoice_test` and `routeledger_invoice_ui` are scratch, and so are `routeledger_website_test` and `routeledger_website_linea`.
+Keep `routeledger_invoice_report` and `routeledger_invoice_removed`: the owner runs the queries of `docs/DATABASE_CHANGES.md` there. `routeledger_alone`, `routeledger_invoice_test` and `routeledger_invoice_ui` are scratch, and so are `routeledger_website_test`, `routeledger_website_linea`, `routeledger_guide` and the four `routeledger_home_...` databases.
 
 `routeledger_ui`, `routeledger_fresh` and `routeledger_shared` are scratch databases. `routeledger_empty` now holds the records of the workflow test, with `@flow.example` users.
 
@@ -113,7 +114,7 @@ None in the core. Stage 6 (extras) needs the owner's approval first.
 
 ## 11. Git state
 
-The project is on GitHub, on branch `main`. First commit: `adc70c7`, 30 December 2026. No tags. See rule 8. On 30 December 2026 the owner asked an agent to push `routeledger_invoice` and `routeledger_website` once. Rule 8 still applies to later work.
+The project is on GitHub, on branch `main`. First commit: `adc70c7`, 30 December 2026. No tags. See rule 8. On 30 December 2026 the owner asked an agent to push `routeledger_invoice` and `routeledger_website` once. Rule 8 still applies to later work. On 1 January 2027 the owner also asked an agent to push the home page change.
 
 ## 12. Instructions for Astra
 
@@ -152,6 +153,7 @@ The owner has installed `routeledger_invoice` and `routeledger_website` on port 
 - Icons on Odoo 20 buttons use new names such as `edit_square`. Old `fa-...` names can show a broken symbol.
 - In Git Bash, set `MSYS_NO_PATHCONV=1`, or `--test-tags /routeledger` becomes a file path and no test runs.
 - `routeledger_website`: the menu names are Transport, Services, About and Get in Touch, so they are not mixed up with an older Home and Contact us.
+- `routeledger_website`: installing sets the home page only on the first website, and only if its home page setting is empty. An old home page that is only edited at `/` leaves that setting empty, so it is replaced as the home page, but not deleted. An upgrade never sets it again.
 - `routeledger_website`: company details use `t-out`, not `t-field`, so nobody can empty the company's phone number by editing a page.
 - `routeledger_website`: Odoo's `s_process_steps` block needs its connector drawings, or typing in the editor shows an error. Always test a page by typing in the editor.
 - Odoo 20 holds only a part of the icon font. A missing icon shows as an empty square. Look at every new icon in a browser.

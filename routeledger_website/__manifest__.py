@@ -20,6 +20,7 @@
             'routeledger_website/static/src/scss/transport.scss',
         ],
     },
+    'post_init_hook': 'post_init_hook',
     'uninstall_hook': 'uninstall_hook',
     'application': False,
     'auto_install': False,
